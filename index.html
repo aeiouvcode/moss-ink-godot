@@ -11,6 +11,12 @@ html,body,#canvas{margin:0;padding:0;border:0}
 body{background:#a8a59e;color:#28241f;overflow:hidden;touch-action:none;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 #canvas{display:block;width:100vw;height:100vh;height:100dvh}
 #canvas:focus{outline:none}
+/* The escape puts the canvas in the tab order, so the stop has to paint something. Scoped to
+   html.kb, which a11y-escape.js sets on the first real key press. */
+html.kb #canvas:focus-visible {
+	outline: 3px solid #e0e0e0;
+	outline-offset: -3px;
+}
 #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#a8a59e;transition:opacity .5s}
 #boot.gone{opacity:0;pointer-events:none}
 .mark{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
